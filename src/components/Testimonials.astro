@@ -1,0 +1,151 @@
+---
+const voices = [
+	{
+		name: 'さいたま市 S様',
+		attr: '50代ご夫婦',
+		body: '丁寧な説明と親身な対応が好印象でした。安心してお任せできました。仕上がりもとても満足しています。',
+	},
+	{
+		name: '川越市 T様',
+		attr: '60代',
+		body: '見積もり明朗で追加費用もなく、信頼できる会社だと思いました。アフターフォローも安心です。',
+	},
+	{
+		name: '上尾市 K様',
+		attr: '40代',
+		body: '色選びのアドバイスが的確で、イメージ通りの仕上がりになりました。ご近所にも好評です。',
+	},
+];
+---
+
+<section id="voice" class="section section--soft">
+	<div class="container">
+		<div class="section-heading">
+			<h2>お客様の<span class="mark">声</span></h2>
+		</div>
+
+		<ul class="voice-grid">
+			{
+				voices.map((v) => (
+					<li class="voice-card">
+						<div class="voice-head">
+							<span class="voice-avatar ph" role="img" aria-label="お客様の写真" />
+							<span class="voice-meta">
+								<span class="voice-name">{v.name}</span>
+								<span class="voice-attr">{v.attr}</span>
+							</span>
+						</div>
+						<p class="voice-stars" aria-label="5段階評価で5">
+							★★★★★
+						</p>
+						<p class="voice-body">{v.body}</p>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="voice-more">
+			<a href="#" class="btn-outline">お客様の声をもっと見る</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.voice-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.2rem;
+	}
+
+	.voice-card {
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		padding: 1.4rem 1.3rem;
+		box-shadow: 0 10px 24px -18px rgba(20, 54, 107, 0.6);
+	}
+
+	.voice-head {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		margin-bottom: 0.7rem;
+	}
+
+	.voice-avatar {
+		width: 52px;
+		height: 52px;
+		border-radius: 50%;
+		flex: 0 0 auto;
+	}
+
+	.voice-avatar::after {
+		content: '';
+	}
+
+	.voice-meta {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.3;
+	}
+
+	.voice-name {
+		font-weight: 800;
+		color: var(--navy);
+	}
+
+	.voice-attr {
+		font-size: 0.78rem;
+		color: var(--muted);
+	}
+
+	.voice-stars {
+		margin: 0 0 0.5rem;
+		color: var(--star);
+		letter-spacing: 0.1em;
+		font-size: 1.05rem;
+	}
+
+	.voice-body {
+		margin: 0;
+		font-size: 0.86rem;
+		color: var(--ink);
+		line-height: 1.8;
+	}
+
+	.voice-more {
+		text-align: center;
+		margin-top: 1.8rem;
+	}
+
+	.btn-outline {
+		display: inline-block;
+		padding: 0.7rem 1.6rem;
+		border-radius: 8px;
+		border: 1px solid var(--navy);
+		color: var(--navy);
+		background: #fff;
+		font-weight: 800;
+		font-size: 0.9rem;
+		text-decoration: none;
+		transition:
+			background 0.15s,
+			color 0.15s;
+	}
+
+	.btn-outline:hover {
+		background: var(--navy);
+		color: #fff;
+	}
+
+	@media (max-width: 860px) {
+		.voice-grid {
+			grid-template-columns: 1fr;
+			max-width: 480px;
+			margin-inline: auto;
+		}
+	}
+</style>

@@ -1,0 +1,114 @@
+---
+const reasons = [
+	{
+		title: '自社施工で安心',
+		body: '職人が直接施工するから中間マージンがなく、品質も安心。',
+	},
+	{
+		title: '丁寧な診断・ご提案',
+		body: '建物の状態をしっかり診断し、最適なプランをご提案します。',
+	},
+	{
+		title: '明確なお見積もり',
+		body: 'わかりやすい見積書を提出。追加費用の心配もありません。',
+	},
+	{
+		title: 'アフターフォロー充実',
+		body: '施工後も定期点検など、長く安心のサポート体制。',
+	},
+];
+---
+
+<section class="section">
+	<div class="container">
+		<div class="section-heading">
+			<h2>選ばれる<span class="mark">理由</span></h2>
+		</div>
+
+		<ul class="reason-grid">
+			{
+				reasons.map((r, i) => (
+					<li class="reason-card">
+						<div class="reason-photo ph" role="img" aria-label={`${r.title}のイメージ`} />
+						<div class="reason-text">
+							<span class="reason-no">{`0${i + 1}`}</span>
+							<h3 class="reason-title">{r.title}</h3>
+							<p class="reason-body">{r.body}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.reason-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.2rem;
+	}
+
+	.reason-card {
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: 0 10px 24px -18px rgba(20, 54, 107, 0.6);
+	}
+
+	.reason-photo {
+		aspect-ratio: 16 / 11;
+	}
+
+	.reason-text {
+		position: relative;
+		padding: 1.5rem 1.1rem 1.3rem;
+		text-align: center;
+	}
+
+	.reason-no {
+		position: absolute;
+		top: -0.9rem;
+		left: 50%;
+		transform: translateX(-50%);
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: var(--accent);
+		color: #fff;
+		font-weight: 800;
+		font-size: 0.9rem;
+	}
+
+	.reason-title {
+		margin: 0.4rem 0 0.5rem;
+		font-size: 1.05rem;
+		font-weight: 800;
+		color: var(--navy);
+	}
+
+	.reason-body {
+		margin: 0;
+		font-size: 0.85rem;
+		color: var(--muted);
+		line-height: 1.7;
+	}
+
+	@media (max-width: 860px) {
+		.reason-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 460px) {
+		.reason-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

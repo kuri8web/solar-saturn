@@ -1,0 +1,92 @@
+---
+const cities = ['さいたま市', '川越市', '上尾市', '所沢市', '越谷市', '春日部市', '桶川市'];
+---
+
+<section class="section section--soft">
+	<div class="container">
+		<div class="section-heading">
+			<h2>対応<span class="mark">エリア</span></h2>
+		</div>
+
+		<div class="area-inner">
+			<div class="area-text">
+				<p class="area-lead">
+					埼玉県全域を中心に、<strong>東京都・群馬県・栃木県</strong>の一部地域に対応しております。
+				</p>
+				<ul class="area-cities">
+					{cities.map((c) => <li>{c}</li>)}
+					<li class="area-etc">など</li>
+				</ul>
+				<p class="area-note">
+					地域密着だからこそ、迅速な対応ときめ細やかなサポートをお約束します。
+				</p>
+			</div>
+			<div class="area-map ph" role="img" aria-label="対応エリアの地図イメージ"></div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.area-inner {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr;
+		gap: 2rem;
+		align-items: center;
+	}
+
+	.area-lead {
+		margin: 0 0 1rem;
+		font-size: 1rem;
+		color: var(--ink);
+	}
+
+	.area-lead strong {
+		color: var(--navy);
+	}
+
+	.area-cities {
+		list-style: none;
+		margin: 0 0 1rem;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+
+	.area-cities li {
+		padding: 0.35rem 0.9rem;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--navy);
+	}
+
+	.area-etc {
+		border: none !important;
+		background: transparent !important;
+		color: var(--muted) !important;
+	}
+
+	.area-note {
+		margin: 0;
+		font-size: 0.86rem;
+		color: var(--muted);
+	}
+
+	.area-map {
+		aspect-ratio: 4 / 3;
+		border-radius: 12px;
+		border: 1px solid var(--line);
+	}
+
+	@media (max-width: 760px) {
+		.area-inner {
+			grid-template-columns: 1fr;
+		}
+		.area-map {
+			max-width: 360px;
+		}
+	}
+</style>

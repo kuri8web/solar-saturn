@@ -1,0 +1,124 @@
+---
+import { site, telHref } from '../data/site';
+---
+
+<section id="contact" class="cta">
+	<div class="container cta-inner">
+		<h2 class="cta-title">住まいのお悩みは、まずはお気軽にご相談ください。</h2>
+
+		<div class="cta-actions">
+			<a href={telHref} class="cta-tel">
+				<span class="cta-tel-badge">相談・見積もり<br />無料！</span>
+				<span class="cta-tel-num"><span aria-hidden="true">📞</span>{site.tel}</span>
+				<span class="cta-tel-hours">{site.telHours}</span>
+			</a>
+			<a href="#" class="cta-btn">
+				<span aria-hidden="true">📋</span>無料見積もり・お問い合わせ
+				<span class="arr" aria-hidden="true">›</span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta {
+		background: linear-gradient(135deg, var(--navy), var(--blue));
+		color: #fff;
+		padding-block: clamp(2.4rem, 5vw, 3.4rem);
+	}
+
+	.cta-inner {
+		text-align: center;
+	}
+
+	.cta-title {
+		margin: 0 0 1.6rem;
+		font-size: clamp(1.2rem, 3.6vw, 1.7rem);
+		font-weight: 800;
+	}
+
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 1.2rem;
+	}
+
+	.cta-tel {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.8rem;
+		background: rgba(255, 255, 255, 0.12);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 12px;
+		padding: 0.7rem 1.2rem;
+		text-decoration: none;
+		color: #fff;
+	}
+
+	.cta-tel-badge {
+		background: var(--accent);
+		color: #fff;
+		font-size: 0.7rem;
+		font-weight: 800;
+		line-height: 1.25;
+		padding: 0.3rem 0.6rem;
+		border-radius: 6px;
+	}
+
+	.cta-tel-num {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 1.9rem;
+		font-weight: 900;
+		letter-spacing: 0.02em;
+	}
+
+	.cta-tel-hours {
+		font-size: 0.72rem;
+		opacity: 0.85;
+	}
+
+	.cta-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: var(--accent);
+		color: #fff;
+		font-weight: 800;
+		font-size: 1.05rem;
+		padding: 1rem 1.8rem;
+		border-radius: 12px;
+		text-decoration: none;
+		box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.5);
+		transition:
+			transform 0.15s,
+			background 0.15s;
+	}
+
+	.cta-btn:hover {
+		transform: translateY(-2px);
+		background: var(--accent-deep);
+	}
+
+	.cta-btn .arr {
+		font-size: 1.2rem;
+	}
+
+	@media (max-width: 620px) {
+		.cta-tel {
+			flex-direction: column;
+			gap: 0.3rem;
+		}
+		.cta-tel-hours {
+			order: 3;
+		}
+		.cta-btn {
+			width: 100%;
+			max-width: 360px;
+			justify-content: center;
+		}
+	}
+</style>

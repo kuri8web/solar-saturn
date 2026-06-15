@@ -1,0 +1,121 @@
+---
+const concerns = [
+	{
+		icon: '☀️',
+		title: '色あせ・汚れが\n気になる',
+		body: '外壁の色あせや汚れが目立ち、家の印象が古くなってきた。',
+	},
+	{
+		icon: '💧',
+		title: 'ひび割れが\n増えてきた',
+		body: '外壁にひび割れができて、雨漏りが心配。',
+	},
+	{
+		icon: '🌧️',
+		title: '雨漏りが\n心配',
+		body: '雨が降ると室内に染みが…雨漏りが心配。',
+	},
+	{
+		icon: '🕐',
+		title: '塗り替えの時期が\nわからない',
+		body: 'いつ塗り替えればいいのか、費用の相場もわからない。',
+	},
+];
+---
+
+<section class="section section--soft">
+	<div class="container">
+		<div class="section-heading">
+			<h2>こんなお悩み<span class="mark">ありませんか？</span></h2>
+		</div>
+
+		<ul class="concern-grid">
+			{
+				concerns.map((c) => (
+					<li class="concern-card">
+						<span class="concern-icon" aria-hidden="true">
+							{c.icon}
+						</span>
+						<h3 class="concern-title">{c.title}</h3>
+						<p class="concern-body">{c.body}</p>
+					</li>
+				))
+			}
+		</ul>
+
+		<p class="concern-lead">
+			そのお悩み、<strong>住まいの彩塗装</strong>が解決します！
+		</p>
+	</div>
+</section>
+
+<style>
+	.concern-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.1rem;
+	}
+
+	.concern-card {
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		padding: 1.6rem 1.2rem;
+		text-align: center;
+		box-shadow: 0 8px 20px -16px rgba(20, 54, 107, 0.5);
+	}
+
+	.concern-icon {
+		display: grid;
+		place-items: center;
+		width: 60px;
+		height: 60px;
+		margin: 0 auto 0.9rem;
+		border-radius: 50%;
+		background: var(--bg-soft);
+		font-size: 1.7rem;
+	}
+
+	.concern-title {
+		margin: 0 0 0.6rem;
+		font-size: 1.05rem;
+		font-weight: 800;
+		color: var(--navy);
+		white-space: pre-line;
+		line-height: 1.45;
+	}
+
+	.concern-body {
+		margin: 0;
+		font-size: 0.85rem;
+		color: var(--muted);
+		line-height: 1.7;
+	}
+
+	.concern-lead {
+		text-align: center;
+		margin: 2rem 0 0;
+		font-size: clamp(1.1rem, 3vw, 1.4rem);
+		font-weight: 800;
+		color: var(--navy);
+	}
+
+	.concern-lead strong {
+		color: var(--accent);
+	}
+
+	@media (max-width: 860px) {
+		.concern-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 460px) {
+		.concern-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

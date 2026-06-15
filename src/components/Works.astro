@@ -1,0 +1,198 @@
+---
+const works = [
+	{
+		area: '埼玉県上尾市',
+		no: '第16号',
+		title: '外壁塗装・屋根塗装工事',
+		body: '色あせが気になっていた外壁を、落ち着いたツートンカラーで一新しました。',
+	},
+	{
+		area: '埼玉県川越市',
+		no: '第15号',
+		title: '外壁塗装・シーリング工事',
+		body: 'コーキングの劣化を補修し、防水性を高めて美観も向上しました。',
+	},
+	{
+		area: '埼玉県さいたま市',
+		no: '第20号',
+		title: '屋根塗装・防水工事',
+		body: '屋根の劣化を補修し、防水塗装でしっかりと保護しました。',
+	},
+];
+---
+
+<section id="works" class="section">
+	<div class="container">
+		<div class="section-heading">
+			<h2>施工<span class="mark">事例</span></h2>
+		</div>
+
+		<ul class="work-grid">
+			{
+				works.map((w) => (
+					<li class="work-card">
+						<div class="work-photos">
+							<div class="work-photo ph" role="img" aria-label="施工前">
+								<span class="ba-tag ba-before">Before</span>
+							</div>
+							<div class="work-photo ph" role="img" aria-label="施工後">
+								<span class="ba-tag ba-after">After</span>
+							</div>
+							<span class="work-arrow" aria-hidden="true">
+								›
+							</span>
+						</div>
+						<div class="work-text">
+							<p class="work-meta">
+								<span class="work-area">{w.area}</span>
+								<span class="work-no">{w.no}</span>
+							</p>
+							<h3 class="work-title">{w.title}</h3>
+							<p class="work-body">{w.body}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="work-more">
+			<a href="#" class="btn-outline">施工事例をもっと見る</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.work-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.4rem;
+	}
+
+	.work-card {
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: 0 10px 24px -18px rgba(20, 54, 107, 0.6);
+	}
+
+	.work-photos {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2px;
+	}
+
+	.work-photo {
+		aspect-ratio: 4 / 3;
+	}
+
+	.ba-tag {
+		position: absolute;
+		bottom: 6px;
+		padding: 0.1rem 0.5rem;
+		border-radius: 4px;
+		font-size: 0.68rem;
+		font-weight: 800;
+		color: #fff;
+		z-index: 2;
+	}
+
+	.ba-before {
+		left: 6px;
+		background: rgba(43, 52, 64, 0.85);
+	}
+
+	.ba-after {
+		left: calc(50% + 6px);
+		background: var(--accent);
+	}
+
+	.work-arrow {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		background: var(--accent);
+		color: #fff;
+		font-size: 1.3rem;
+		font-weight: 800;
+		z-index: 3;
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+	}
+
+	.work-text {
+		padding: 1rem 1.1rem 1.2rem;
+	}
+
+	.work-meta {
+		display: flex;
+		gap: 0.5rem;
+		margin: 0 0 0.4rem;
+		font-size: 0.72rem;
+	}
+
+	.work-area,
+	.work-no {
+		background: var(--bg-soft);
+		color: var(--navy);
+		padding: 0.1rem 0.5rem;
+		border-radius: 4px;
+		font-weight: 700;
+	}
+
+	.work-title {
+		margin: 0 0 0.5rem;
+		font-size: 1rem;
+		font-weight: 800;
+		color: var(--navy);
+	}
+
+	.work-body {
+		margin: 0;
+		font-size: 0.82rem;
+		color: var(--muted);
+		line-height: 1.7;
+	}
+
+	.work-more {
+		text-align: center;
+		margin-top: 1.8rem;
+	}
+
+	.btn-outline {
+		display: inline-block;
+		padding: 0.7rem 1.6rem;
+		border-radius: 8px;
+		border: 1px solid var(--navy);
+		color: var(--navy);
+		background: #fff;
+		font-weight: 800;
+		font-size: 0.9rem;
+		text-decoration: none;
+		transition:
+			background 0.15s,
+			color 0.15s;
+	}
+
+	.btn-outline:hover {
+		background: var(--navy);
+		color: #fff;
+	}
+
+	@media (max-width: 860px) {
+		.work-grid {
+			grid-template-columns: 1fr;
+			max-width: 480px;
+			margin-inline: auto;
+		}
+	}
+</style>

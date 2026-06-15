@@ -1,0 +1,124 @@
+---
+const steps = [
+	{ icon: '✉️', title: 'お問い合わせ', body: 'お問い合わせフォームからお気軽にご相談ください。' },
+	{ icon: '🔍', title: '現地調査', body: '専門スタッフが現地に伺い、建物の状態を調査します。' },
+	{ icon: '🧾', title: 'お見積もり', body: '調査内容をもとに、わかりやすいお見積りをご提出します。' },
+	{ icon: '🖌️', title: 'ご契約・施工', body: 'ご契約後、近隣へのご挨拶を行い、丁寧に施工いたします。' },
+	{ icon: '💝', title: 'お引き渡し・アフター', body: '完了後にお引き渡し。定期点検などアフターも充実。' },
+];
+---
+
+<section class="section">
+	<div class="container">
+		<div class="section-heading">
+			<h2>ご依頼の<span class="mark">流れ</span></h2>
+		</div>
+
+		<ol class="flow-grid">
+			{
+				steps.map((s, i) => (
+					<li class="flow-step">
+						<div class="flow-icon">
+							<span class="flow-no">{i + 1}</span>
+							<span class="flow-emoji" aria-hidden="true">
+								{s.icon}
+							</span>
+						</div>
+						<h3 class="flow-title">{s.title}</h3>
+						<p class="flow-body">{s.body}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.flow-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 1rem;
+	}
+
+	.flow-step {
+		position: relative;
+		text-align: center;
+		padding: 0 0.4rem;
+	}
+
+	/* ステップ間の矢印（PC） */
+	.flow-step:not(:last-child)::after {
+		content: '›';
+		position: absolute;
+		top: 28px;
+		right: -0.6rem;
+		transform: translateY(-50%);
+		font-size: 1.6rem;
+		font-weight: 800;
+		color: var(--accent);
+	}
+
+	.flow-icon {
+		position: relative;
+		width: 64px;
+		height: 64px;
+		margin: 0 auto 0.9rem;
+		border-radius: 50%;
+		background: var(--bg-soft);
+		border: 2px solid var(--navy);
+		display: grid;
+		place-items: center;
+	}
+
+	.flow-emoji {
+		font-size: 1.6rem;
+	}
+
+	.flow-no {
+		position: absolute;
+		top: -8px;
+		left: -8px;
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		border-radius: 50%;
+		background: var(--navy);
+		color: #fff;
+		font-size: 0.82rem;
+		font-weight: 800;
+	}
+
+	.flow-title {
+		margin: 0 0 0.4rem;
+		font-size: 0.95rem;
+		font-weight: 800;
+		color: var(--navy);
+	}
+
+	.flow-body {
+		margin: 0;
+		font-size: 0.78rem;
+		color: var(--muted);
+		line-height: 1.65;
+	}
+
+	@media (max-width: 860px) {
+		.flow-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 1.6rem 1rem;
+		}
+		.flow-step:not(:last-child)::after {
+			display: none;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.flow-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

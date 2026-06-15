@@ -1,0 +1,86 @@
+---
+const services = [
+	{ title: '外壁塗装', body: '美観と耐久性を高める高品質な塗装' },
+	{ title: '屋根塗装', body: '屋根の劣化を防ぎ住まいを長持ち' },
+	{ title: '防水工事', body: 'ベランダ・屋上の防水対策' },
+	{ title: 'シーリング工事', body: '隙間を埋めて雨水の侵入を防止' },
+	{ title: '外装リフォーム', body: '外壁・屋根以外の外装リフォームにも対応' },
+	{ title: '付帯部塗装', body: '雨樋・破風板などの細部まで丁寧に施工' },
+];
+---
+
+<section id="services" class="section section--soft">
+	<div class="container">
+		<div class="section-heading">
+			<h2>サービス<span class="mark">内容</span></h2>
+		</div>
+
+		<ul class="service-grid">
+			{
+				services.map((s) => (
+					<li class="service-card">
+						<div class="service-photo ph" role="img" aria-label={`${s.title}のイメージ`} />
+						<div class="service-text">
+							<h3 class="service-title">{s.title}</h3>
+							<p class="service-body">{s.body}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.service-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		gap: 1rem;
+	}
+
+	.service-card {
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: 0 10px 24px -18px rgba(20, 54, 107, 0.6);
+	}
+
+	.service-photo {
+		aspect-ratio: 1 / 1;
+	}
+
+	.service-text {
+		padding: 0.9rem 0.8rem 1.1rem;
+		text-align: center;
+	}
+
+	.service-title {
+		margin: 0 0 0.4rem;
+		font-size: 0.98rem;
+		font-weight: 800;
+		color: var(--navy);
+	}
+
+	.service-body {
+		margin: 0;
+		font-size: 0.78rem;
+		color: var(--muted);
+		line-height: 1.65;
+	}
+
+	@media (max-width: 980px) {
+		.service-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.service-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

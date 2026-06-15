@@ -15,11 +15,109 @@
 	</body>
 </html>
 
-<style>
-	html,
+<style is:global>
+	:root {
+		/* ブランドカラー（デザインカンプ準拠） */
+		--navy: #14366b;
+		--navy-deep: #0f2a52;
+		--blue: #1f5fb0;
+		--accent: #ef7c0a;
+		--accent-deep: #d96a00;
+		--ink: #2b3440;
+		--muted: #6b7585;
+		--line: #e3e9f1;
+		--bg: #ffffff;
+		--bg-soft: #f3f6fb;
+		--star: #f5a623;
+		--container: 1120px;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
 	body {
 		margin: 0;
-		width: 100%;
-		height: 100%;
+		color: var(--ink);
+		background: var(--bg);
+		font-family:
+			'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, system-ui, -apple-system,
+			'Segoe UI', Roboto, sans-serif;
+		line-height: 1.8;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	img {
+		max-width: 100%;
+		display: block;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	/* 共通レイアウトユーティリティ */
+	.container {
+		width: min(var(--container), 100% - 2.5rem);
+		margin-inline: auto;
+	}
+
+	.section {
+		padding-block: clamp(2.8rem, 6vw, 4.5rem);
+	}
+
+	.section--soft {
+		background: var(--bg-soft);
+	}
+
+	/* セクション見出し（中央＋オレンジ下線） */
+	.section-heading {
+		text-align: center;
+		margin: 0 0 clamp(1.8rem, 4vw, 2.6rem);
+	}
+
+	.section-heading h2 {
+		margin: 0;
+		font-size: clamp(1.4rem, 4vw, 1.9rem);
+		font-weight: 800;
+		color: var(--navy);
+		letter-spacing: 0.02em;
+	}
+
+	.section-heading h2 .mark {
+		color: var(--accent);
+	}
+
+	.section-heading::after {
+		content: '';
+		display: block;
+		width: 48px;
+		height: 4px;
+		margin: 0.7rem auto 0;
+		border-radius: 4px;
+		background: var(--accent);
+	}
+
+	/* 写真プレースホルダー（実在写真は未使用） */
+	.ph {
+		position: relative;
+		background:
+			repeating-linear-gradient(45deg, #dbe3ee, #dbe3ee 12px, #e7edf5 12px, #e7edf5 24px);
+		display: grid;
+		place-content: center;
+		color: var(--navy);
+		font-weight: 700;
+		font-size: 0.85rem;
+		overflow: hidden;
+	}
+
+	.ph::after {
+		content: 'PHOTO';
+		opacity: 0.55;
+		letter-spacing: 0.15em;
 	}
 </style>

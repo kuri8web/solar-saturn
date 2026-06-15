@@ -1,0 +1,156 @@
+---
+const plans = [
+	{
+		icon: '🖌️',
+		title: '外壁塗装',
+		note: 'シリコン塗料（延床30坪の場合）',
+		price: '60',
+		tax: '（税込66万円〜）',
+		recommend: false,
+	},
+	{
+		icon: '🏚️',
+		title: '屋根塗装',
+		note: 'シリコン塗料（延床30坪の場合）',
+		price: '35',
+		tax: '（税込38.5万円〜）',
+		recommend: false,
+	},
+	{
+		icon: '🏠',
+		title: '外壁＋屋根セット',
+		note: 'シリコン塗料（延床30坪の場合）',
+		price: '95',
+		tax: '（税込104.5万円〜）',
+		recommend: true,
+	},
+];
+---
+
+<section id="pricing" class="section section--soft">
+	<div class="container">
+		<div class="section-heading">
+			<h2>料金の<span class="mark">目安</span></h2>
+		</div>
+		<p class="pricing-note">
+			※建物の大きさや劣化状況、使用する塗料によって金額は異なります。
+		</p>
+
+		<ul class="price-grid">
+			{
+				plans.map((p) => (
+					<li class:list={['price-card', { 'price-card--recommend': p.recommend }]}>
+						{p.recommend && <span class="price-ribbon">おすすめ</span>}
+						<span class="price-icon" aria-hidden="true">
+							{p.icon}
+						</span>
+						<h3 class="price-title">{p.title}</h3>
+						<p class="price-sub">{p.note}</p>
+						<p class="price-main">
+							<span class="price-num">{p.price}</span>
+							<span class="price-unit">万円〜</span>
+						</p>
+						<p class="price-tax">{p.tax}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.pricing-note {
+		text-align: center;
+		margin: -1rem 0 1.8rem;
+		font-size: 0.8rem;
+		color: var(--muted);
+	}
+
+	.price-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.2rem;
+	}
+
+	.price-card {
+		position: relative;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		padding: 1.8rem 1.2rem 1.6rem;
+		text-align: center;
+		box-shadow: 0 10px 24px -18px rgba(20, 54, 107, 0.6);
+	}
+
+	.price-card--recommend {
+		border: 2px solid var(--accent);
+		box-shadow: 0 16px 30px -18px rgba(239, 124, 10, 0.7);
+	}
+
+	.price-ribbon {
+		position: absolute;
+		top: -0.85rem;
+		left: 50%;
+		transform: translateX(-50%);
+		background: var(--accent);
+		color: #fff;
+		font-size: 0.78rem;
+		font-weight: 800;
+		padding: 0.25rem 1rem;
+		border-radius: 999px;
+	}
+
+	.price-icon {
+		font-size: 2.2rem;
+	}
+
+	.price-title {
+		margin: 0.4rem 0 0.3rem;
+		font-size: 1.2rem;
+		font-weight: 800;
+		color: var(--navy);
+	}
+
+	.price-sub {
+		margin: 0 0 0.6rem;
+		font-size: 0.74rem;
+		color: var(--muted);
+	}
+
+	.price-main {
+		margin: 0;
+		color: var(--accent);
+		line-height: 1;
+	}
+
+	.price-num {
+		font-size: 3rem;
+		font-weight: 900;
+	}
+
+	.price-unit {
+		font-size: 1.1rem;
+		font-weight: 800;
+		margin-left: 0.15rem;
+	}
+
+	.price-tax {
+		margin: 0.4rem 0 0;
+		font-size: 0.78rem;
+		color: var(--muted);
+	}
+
+	@media (max-width: 860px) {
+		.price-grid {
+			grid-template-columns: 1fr;
+			max-width: 420px;
+			margin-inline: auto;
+		}
+		.price-card--recommend {
+			order: -1;
+		}
+	}
+</style>
